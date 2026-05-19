@@ -11,6 +11,7 @@ struct ContentView: View {
     @State private var names: [String] = ["Nathan", "Lindsey", "Vicki", "Joesph", "John"]
     @State private var nameToAdd = ""
     @State private var pickedName = ""
+    @State private var shouldRemovePickedName = false
     
     var body: some View {
         VStack {
@@ -33,13 +34,27 @@ struct ContentView: View {
             
             Divider()
             
-            Button("Pick Random Name") {
+            Toggle("Remove when picked", isOn: $shouldRemovePickedName)
+            
+            Button {
                 if let randomName = names.randomElement() {
                     pickedName = randomName
+                    
+                    if shouldRemovePickedName {
+                        names.removeAll { name in
+                            return (name == randomName)
+                        }
+                    }
                 } else {
                     pickedName = ""
                 }
+            } label: {
+                Text("Pick Random Name")
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 16)
             }
+            .buttonStyle(.borderedProminent)
+            .font(.title2)
         }
         .padding()
     }
